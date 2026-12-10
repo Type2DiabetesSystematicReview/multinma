@@ -1906,28 +1906,9 @@ if (class_effects == "exchangeable") {
 
     agd_contrast_delta_labels <- agd_contrast_data_labels
 
-	n_reg <- if (has_agd_regression(network)) {
-      nrow(dat_agd_regression_nonbl)
-    } else {
-      0
-    }
-
-    agd_regression_delta_labels <- NULL
-    if (n_reg > 0) {
-      reg_RE <- utils::tail(.which_RE, n_reg) > 0
-      agd_regression_delta_labels <- rep(NA_character_, n_reg)
-
-      agd_regression_delta_labels[reg_RE] <-
-        make_data_labels(
-          dat_agd_regression_nonbl$.study[reg_RE],
-          dat_agd_regression_nonbl$.trt[reg_RE]
-        )
-    }
-
     delta_labels <- c(ipd_delta_labels,
                       agd_arm_delta_labels,
-                      agd_contrast_delta_labels,
-      agd_regression_delta_labels)[.which_RE > 0]
+                      agd_contrast_delta_labels)[.which_RE > 0]
 
     fnames_oi[grepl("^delta\\[[0-9]+\\]$", fnames_oi)] <- paste0("delta[", delta_labels, "]")
   }
