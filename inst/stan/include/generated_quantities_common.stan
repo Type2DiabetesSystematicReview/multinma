@@ -40,6 +40,15 @@ for (i in 1:ni_agd_contrast) {
     theta_bar_cum_agd_contrast[(i-1)*n_int_thin + j] = mean(eta_agd_contrast_ii[(1 + (i-1)*nint):((i-1)*nint + j*int_thin)]);
   }
 }
+
+// Treatment-effect coefficient rows for regression-based AgD
+for (i in 1:nc_agd_regression) {
+  if (which_RE[narm_ipd + narm_agd_arm + ni_agd_contrast + i]) {
+    delta[s] = eta_agd_regression[i];
+    s += 1;
+  }
+}
+
 // Fitted values
 fitted_agd_contrast = eta_agd_contrast_bar;
 fitted_agd_regression = eta_agd_regression;
